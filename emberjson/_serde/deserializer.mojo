@@ -323,7 +323,7 @@ struct EmberJsonCursor[
         out self: EmberJsonCursor[Self.origin, Self.options],
         ref[Self.origin] s: String,
     ):
-        self = Self(StringSpan(s).as_bytes())
+        self = Self(rebind[Span[Byte, Self.origin]](StringSpan(s).as_bytes()))
 
     def __init__(out self, s: StringSpan[Self.origin]):
         self = Self(s.as_bytes())

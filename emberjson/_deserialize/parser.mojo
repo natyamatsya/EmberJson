@@ -219,7 +219,7 @@ struct Parser[origin: ImmOrigin, options: ParseOptions = ParseOptions()]:
     def __init__(
         out self: Parser[Self.origin, Self.options], ref[Self.origin] s: String
     ):
-        self = {StringSpan(s)}
+        self = {rebind[StringSpan[Self.origin]](StringSpan(s))}
 
     @implicit
     def __init__(
