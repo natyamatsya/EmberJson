@@ -121,7 +121,7 @@ struct _Arena(Movable):
     capacity per call. Here capacity is checked once per string and
     content is written exactly once."""
 
-    var _ptr: Pointer[Byte, MutUntrackedOrigin]
+    var _ptr: Pointer[Byte, MutUnsafeUntrackedOrigin]
     var _len: Int
     var _cap: Int
 
@@ -207,7 +207,7 @@ def _handle_unicode_codepoint_ptr[
     o1: ImmOrigin, o2: ImmOrigin, //
 ](
     mut p: BytePtr[o1],
-    mut w: Pointer[Byte, MutUntrackedOrigin],
+    mut w: Pointer[Byte, MutUnsafeUntrackedOrigin],
     end: BytePtr[o2],
 ) raises DeserializationError:
     """`handle_unicode_codepoint` retargeted at a raw write pointer.
