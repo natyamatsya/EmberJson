@@ -18,7 +18,6 @@ from emberserde.error import (
 from std.builtin.rebind import rebind_var
 
 
-@fieldwise_init
 struct KeyValuePair(Copyable, Hashable):
     # `key_hash` is cached so duplicate-key checks and lookups can short-circuit
     # on a UInt64 compare before falling back to a String compare on collision.
@@ -27,6 +26,19 @@ struct KeyValuePair(Copyable, Hashable):
     var key_hash: UInt64
     var key: String
     var value: Value
+
+    # The three-field initializer is written out, not `@fieldwise_init`:
+    # on Mojo 1.4 the synthesized one is resolved while `Value.__init__`
+    # (over a `Variant` holding `Object`, hence `List[KeyValuePair]`) is
+    # still being resolved ("attempt to resolve a recursive reference to
+    # declaration 'Value.__init__'").
+    @always_inline
+    def __init__(
+        out self, key_hash: UInt64, var key: String, var value: Value
+    ):
+        self.key_hash = key_hash
+        self.key = key^
+        self.value = value^
 
     @always_inline
     def __init__(out self, var key: String, var value: Value):
