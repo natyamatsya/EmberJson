@@ -73,7 +73,7 @@ struct Lazy[
       Nothing verifies this: the span reaches `deserialize` through
       emberserde's generic `raw_bytes` as `ImmUntrackedOrigin` (Mojo 1.1.0
       cannot carry the input's origin through a trait) and is re-labelled
-      with whatever `origin` names. `from_json[LazyValue[ImmutAnyOrigin]]`,
+      with whatever `origin` names. `from_json[LazyValue[ImmAnyOrigin]]`,
       or an origin of some other variable, compiles and leaves a dangling
       span once the input dies; `get()` then re-parses freed memory, which
       usually yields plausible but wrong data rather than a crash.

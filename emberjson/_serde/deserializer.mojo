@@ -105,7 +105,7 @@ from std.collections.string.string_span import get_static_string
 # `EmberJsonCursor.token_error`).
 
 comptime _CursorAt[origin: ImmOrigin, options: ParseOptions] = Pointer[
-    EmberJsonCursor[origin, options], ImmutAnyOrigin
+    EmberJsonCursor[origin, options], ImmAnyOrigin
 ]
 
 
@@ -310,7 +310,7 @@ struct EmberJsonCursor[
     var inline: Bool
     # Ascending offsets of every backslash; `bs_i` indexes the first one
     # the (monotonic) string reads have not yet passed, `next_bs` is its
-    # offset (`Int.MAX` once none remain).
+    # offset (`Int.max` once none remain).
     var backslashes: List[UInt32]
     var bs_i: Int
     var next_bs: Int
@@ -359,7 +359,7 @@ struct EmberJsonCursor[
             self.n = len(self.positions)
         self.next_bs = Int(self.backslashes.unsafe_ptr()[]) if len(
             self.backslashes
-        ) else Int.MAX
+        ) else Int.max
         # The sentinel slot (the count is at most the input's length, so
         # an inline index has room). Offset 0 is in bounds: the input is
         # not empty.
@@ -625,7 +625,7 @@ struct EmberJsonCursor[
                 Int(
                     self.backslashes.unsafe_ptr()[unsafe_offset=self.bs_i]
                 ) if self.bs_i
-                < len(self.backslashes) else Int.MAX
+                < len(self.backslashes) else Int.max
             )
         return self.next_bs >= end
 

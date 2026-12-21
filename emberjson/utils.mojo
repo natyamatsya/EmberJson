@@ -196,7 +196,7 @@ comptime StackArray[T: Copyable & Deinitable, size: Int] = StdArray[T, size]
 
 @always_inline
 def will_overflow(i: UInt64) -> Bool:
-    return i > UInt64(Int64.MAX)
+    return i > UInt64(Int64.max)
 
 
 def write(out s: String, v: Some[JsonValue]):

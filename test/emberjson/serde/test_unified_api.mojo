@@ -142,7 +142,7 @@ def test_lazy_borrowing_survives_the_unified_path() raises:
     var payload = String("BORROWED_") * 40
     var wire = '"' + payload + '"'
     assert_true(wire.byte_length() > PAD_INPUT_THRESHOLD)
-    var lz = from_json[LazyString[ImmutAnyOrigin]](wire)
+    var lz = from_json[LazyString[ImmAnyOrigin]](wire)
     assert_equal(lz.get(), payload)
 
 
@@ -155,7 +155,7 @@ def test_lazy_span_aliases_the_callers_buffer() raises:
     var wire = '"' + payload + '"'
     var base = Int(wire.unsafe_ptr())
     var limit = base + wire.byte_length()
-    var lz = from_json[LazyString[ImmutAnyOrigin]](wire)
+    var lz = from_json[LazyString[ImmAnyOrigin]](wire)
     var addr = Int(lz.unsafe_as_string_slice().unsafe_ptr())
     assert_true(addr >= base)
     assert_true(addr < limit)
@@ -176,7 +176,7 @@ def test_from_json_does_not_relocate_a_literal_backed_string() raises:
     # `from_json`/`try_from_json` exists to prevent.
     var wire = String('"SENTINEL_LITERAL_BACKED_STRING_VALUE"')
     var before = Int(wire.unsafe_ptr())
-    var lz = from_json[LazyString[ImmutAnyOrigin]](wire)
+    var lz = from_json[LazyString[ImmAnyOrigin]](wire)
     assert_equal(Int(wire.unsafe_ptr()), before)
     var addr = Int(lz.unsafe_as_string_slice().unsafe_ptr())
     assert_true(addr >= before)

@@ -21,7 +21,7 @@ def parse_int(s: String) raises -> Int:
         if b < 48 or b > 57:
             raise Error("Invalid integer: " + s)
         var d = Int(b - 48)
-        if res > (Int.MAX - d) // 10:
+        if res > (Int.max - d) // 10:
             raise Error("Integer overflow parsing JSON pointer ref")
         res = res * 10 + d
     return res

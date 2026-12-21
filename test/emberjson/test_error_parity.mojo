@@ -80,11 +80,11 @@ def _lazy_read[options: ParseOptions](json: String, field: Bool) raises:
     """Captures `json` in a `Lazy` (the root, or `WrapLazy`'s field) and
     reads it with `get()`."""
     if field:
-        _ = from_json[WrapLazy[ImmutAnyOrigin], options](
+        _ = from_json[WrapLazy[ImmAnyOrigin], options](
             StringSlice(json)
         ).v.get()
     else:
-        _ = from_json[LazyValue[ImmutAnyOrigin], options](
+        _ = from_json[LazyValue[ImmAnyOrigin], options](
             StringSlice(json)
         ).get()
 

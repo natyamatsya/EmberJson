@@ -58,7 +58,7 @@ def test_scalar_documents() raises:
 
     var d3 = from_json[Document]("18446744073709551615")
     assert_true(d3.root().is_uint())
-    assert_equal(d3.root().uint(), UInt64.MAX)
+    assert_equal(d3.root().uint(), UInt64.max)
 
     var d4 = from_json[Document]("1.5")
     assert_true(d4.root().is_float())

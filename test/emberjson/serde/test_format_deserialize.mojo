@@ -100,7 +100,7 @@ def test_value_deserialize_scalar_int() raises:
 def test_value_deserialize_scalar_uint() raises:
     var v = from_json[Value]("18446744073709551615")
     assert_true(v.is_uint())
-    assert_equal(v.uint(), UInt64.MAX)
+    assert_equal(v.uint(), UInt64.max)
 
 
 def test_value_deserialize_scalar_float() raises:
