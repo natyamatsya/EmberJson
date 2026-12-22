@@ -71,7 +71,7 @@ struct Lazy[
 
     - It must be the origin of the input actually passed to `from_json`.
       Nothing verifies this: the span reaches `deserialize` through
-      emberserde's generic `raw_bytes` as `ImmUntrackedOrigin` (Mojo 1.1.0
+      emberserde's generic `raw_bytes` as `ImmUnsafeUntrackedOrigin` (Mojo 1.1.0
       cannot carry the input's origin through a trait) and is re-labelled
       with whatever `origin` names. `from_json[LazyValue[ImmAnyOrigin]]`,
       or an origin of some other variable, compiles and leaves a dangling

@@ -1200,7 +1200,7 @@ struct EmberJsonDeserializer[
 
     def raw_bytes[
         kind: RawKind
-    ](mut self) raises DeserializationError -> Span[Byte, ImmUntrackedOrigin]:
+    ](mut self) raises DeserializationError -> Span[Byte, ImmUnsafeUntrackedOrigin]:
         # A container is captured by its brackets alone (`skip_container`);
         # a scalar, one token, by the `Parser`'s extractors, which validate
         # it, and its index entry is then dropped.
@@ -1216,17 +1216,17 @@ struct EmberJsonDeserializer[
                 if unlikely(b != `[`):
                     raise c.value_error("an array")
             if b == `{` or b == `[`:
-                return rebind[Span[Byte, ImmUntrackedOrigin]](
+                return rebind[Span[Byte, ImmUnsafeUntrackedOrigin]](
                     c.skip_container()
                 )
         c.seek_next()
-        var span: Span[Byte, ImmUntrackedOrigin]
+        var span: Span[Byte, ImmUnsafeUntrackedOrigin]
         comptime if kind == RawKind.Integer:
-            span = rebind[Span[Byte, ImmUntrackedOrigin]](
+            span = rebind[Span[Byte, ImmUnsafeUntrackedOrigin]](
                 c.p.expect_int_bytes()
             )
         elif kind == RawKind.Float:
-            span = rebind[Span[Byte, ImmUntrackedOrigin]](
+            span = rebind[Span[Byte, ImmUnsafeUntrackedOrigin]](
                 c.p.expect_float_bytes()
             )
         elif kind == RawKind.Str:
@@ -1234,12 +1234,12 @@ struct EmberJsonDeserializer[
             # mismatch.
             if c.p.peek() != `"`:
                 raise c.p.shape_error("a string")
-            span = rebind[Span[Byte, ImmUntrackedOrigin]](
+            span = rebind[Span[Byte, ImmUnsafeUntrackedOrigin]](
                 c.p.expect_string_bytes()
             )
         else:
             # `Any` on a scalar (every `Map`/`Seq` returned above).
-            span = rebind[Span[Byte, ImmUntrackedOrigin]](
+            span = rebind[Span[Byte, ImmUnsafeUntrackedOrigin]](
                 c.p.expect_value_bytes()
             )
         c.skip_past(ptr_dist(c.p.data.start, c.p.data.p))
